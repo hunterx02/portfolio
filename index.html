@@ -166,7 +166,7 @@ body.ready .in:nth-child(2){transition-delay:.12s}body.ready .in:nth-child(3){tr
     <p>Knowing how a system is built and how it breaks makes me better at both jobs.</p>
     <div class="stats">
       <div class="st"><strong data-n="5">0</strong><span>years in IT operations</span></div>
-      <div class="st"><strong data-n="6">0</strong><span>companies served in IT roles</span></div>
+      <div class="st"><strong data-n="7">0</strong><span>organizations served in IT roles</span></div>
       <div class="st"><strong data-n="3">0</strong><span>bug bounty platforms</span></div>
       <div class="st"><strong data-n="9">0</strong><span>security & IT courses</span></div>
     </div>
@@ -185,7 +185,7 @@ body.ready .in:nth-child(2){transition-delay:.12s}body.ready .in:nth-child(3){tr
 .job h3{font-size:clamp(22px,2.6vw,28px)}
 .job .co{color:var(--cy);font-weight:500;margin:4px 0 8px}
 .job p{color:var(--mut);margin:0;max-width:64ch}
-.now{display:inline-block;font:600 13px "Chakra Petch";color:var(--bg);background:var(--cy);padding:2px 8px;margin-inline-start:10px;vertical-align:4px}
+.kind{display:inline-block;font:600 13px "Chakra Petch";color:var(--mut);border:1px solid var(--line);padding:1px 8px;margin-inline-start:10px;vertical-align:4px}.now{display:inline-block;font:600 13px "Chakra Petch";color:var(--bg);background:var(--cy);padding:2px 8px;margin-inline-start:10px;vertical-align:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.win{list-style:none;margin:12px 0 0;padding:0;max-width:64ch}.win li{position:relative;padding:8px 0 8px 26px;color:var(--bone)}.win li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:10px;border:2px solid var(--cy);transform:rotate(45deg)}
 .tags span{font-size:13px;padding:4px 10px;border:1px solid var(--line);color:var(--bone)}
 @media(max-width:700px){.job{grid-template-columns:1fr;gap:4px}}
@@ -369,17 +369,18 @@ body.ready .in:nth-child(2){transition-delay:.12s}body.ready .in:nth-child(3){tr
 .cert .ic{width:44px;height:44px;display:grid;place-items:center;background:rgba(195,19,47,.2);border:1px solid var(--red);font:700 13px "Chakra Petch";color:var(--bone)}
 .cert h3{font-size:18px;line-height:1.2}
 .cert p{margin:4px 0 0;color:var(--mut);font-size:15px}
-.edu{margin-top:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.edu{margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .edu div{padding:28px;border-top:3px solid var(--cy);background:var(--bg2)}
 .edu h3{font-size:24px;margin-bottom:6px}.edu p{margin:0;color:var(--mut)}
-@media(max-width:700px){.edu{grid-template-columns:1fr}}
+@media(max-width:900px){.edu{grid-template-columns:1fr}}
 </style>
 <section id="certs"><div class="w">
   <h2 data-x>Training & courses</h2>
   <p class="cnote">Completed courses, each with a certificate of completion.</p>
   <div class="cg" id="cg"></div>
   <div class="edu">
-    <div><h3>Information Technology</h3><p>Obour Higher Institute, 2015 – 2020</p></div>
+    <div><h3>Bachelor of Information Technology</h3><p>Obour Higher Institutes, 2016 – 2020</p></div>
+    <div><h3>CCNA &amp; Cisco networking</h3><p>Information Technology Institute (ITI), Jan – Feb 2023</p></div>
     <div><h3>Offensive security training</h3><p>Penetration testing internship at Instant Software Solutions (2024 – 2025), plus programs at Hack Secure and Code Alpha.</p></div>
   </div>
 </div></section>
@@ -419,10 +420,16 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const jobs=[
  {t:'Oct 2026 – now',r:'IT Manager',c:'TP · Mansoura, on-site',now:1,d:'Leading the IT function: infrastructure, systems, support and security across the company.',g:['Leadership','Infrastructure','Security']},
  {t:'Aug 2026 – now',r:'Senior Technical Consultant',c:'Beta Technology · Mansoura, hybrid',now:1,d:'Part-time technical consulting on systems, networks and security.',w:['Helped close the sale of more than 120 devices in a single month as the technical consultant on client deals.'],g:['Consulting','Technical sales','Architecture']},
+ {t:'Jun – Jul 2026',r:'Administrative & Facilities Coordinator',c:'Exista LLC',k:'Freelance',d:'Short freelance engagement coordinating administration and facilities.',g:['Administration','Facilities']},
+ {t:'Mar – Apr 2026',r:'Administrative & Facilities Coordinator',c:'Insight',k:'Freelance',d:'Short freelance engagement coordinating administration and facilities.',g:['Administration','Facilities']},
+ {t:'May 2025',r:'Cyber Security Trainee',c:'CodeAlpha · Remote',k:'Internship',d:'One-month cyber security internship.',g:['Security fundamentals']},
+ {t:'Apr – May 2025',r:'Cyber Security Trainee',c:'Hack Secure · Remote',k:'Internship',d:'Two-month cyber security internship focused on reconnaissance and vulnerability scanning.',g:['Vulnerability scanning','Recon-ng']},
  {t:'Mar 2025 – Aug 2026',r:'Senior IT Specialist',c:'SEG — Sami Elmetwaly Group',d:'Ran IT for the group and its subsidiaries: Mohark, Rabhan, Sapaq, Kafo, 7D HUB, DAAD Agency, The Hive and ZAWOLF.AI.',w:['Migrated all 130 workstations at headquarters to Linux in exactly two days.','Built the ZAWOLF.AI office from scratch: structured cabling, CCTV cameras and device setup.'],g:['Linux migration','Office build-out','Cabling & CCTV','Multi-company IT']},
+ {t:'Nov 2024 – Oct 2025',r:'Penetration Tester Intern',c:'Instant Software Solutions · Remote',k:'Internship',d:'One-year internship covering web application and network security, following a structured testing methodology in lab environments and, where authorized, live systems.',w:['Tested for and documented SQL injection, cross-site scripting (XSS) and insecure file upload.','Wrote findings with reproduction steps and remediation guidance; completed with a diploma.'],g:['Burp Suite','Nmap','sqlmap','Nessus','Metasploit']},
  {t:'Feb 2024 – Jan 2025',r:'Senior IT Specialist',c:'Elbatt',d:'Full-time ownership of day-to-day IT operations, systems and support.',g:['Operations','Support']},
  {t:'May 2023 – Oct 2024',r:'IT Specialist',c:'Target Integrated Systems',d:'Systems, networking and end-user support.',g:['Networking','Windows Server']},
- {t:'May 2021 – Feb 2023',r:'IT Specialist',c:'Art House Furniture',d:'First IT role: networks, hardware, accounts and help desk.',g:['Help desk','Hardware']}
+ {t:'May 2021 – Feb 2023',r:'IT Specialist',c:'Art House Furniture',d:'First IT role: networks, hardware, accounts and help desk.',g:['Help desk','Hardware']},
+ {t:'Dec 2020 – Feb 2021',r:'IT Specialist',c:'AlNokhba Hospital',k:'Training',d:'Hospital IT training: help desk support and Windows Server administration.',g:['Help desk','MCSA']}
 ];
 const certs=[
  ['EH','Ethical Hacker course','Cisco Networking Academy · Oct 2025'],
@@ -460,7 +467,7 @@ const cnt=k=>finds.filter(f=>f[0]===k).length;
 document.getElementById('fsum').innerHTML=[[finds.length,'reports'],[cnt('hi'),'high severity'],[cnt('md'),'medium severity'],[3,'platforms']].map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
 document.getElementById('fl').innerHTML=finds.map(f=>`<div class="fr"><div class="sev ${f[0]}">${esc(f[1])}</div><div><h3>${esc(f[2])}</h3><p class="d">${esc(f[3])}</p></div><div class="tg">${esc(f[4])}</div>${f[6]?`<span class="st2 ${f[6]}">${esc(f[5])}</span>`:'<span></span>'}</div>`).join('');
 const tl=document.getElementById('tl');
-tl.insertAdjacentHTML('beforeend',jobs.map(j=>`<div class="job"><time>${esc(j.t)}</time><div><h3>${esc(j.r)}${j.now?'<span class="now">Now</span>':''}</h3><div class="co">${esc(j.c)}</div><p>${esc(j.d)}</p>${j.w?`<ul class="win">${j.w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="tags">${j.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>`).join(''));
+tl.insertAdjacentHTML('beforeend',jobs.map(j=>`<div class="job"><time>${esc(j.t)}</time><div><h3>${esc(j.r)}${j.now?'<span class="now">Now</span>':''}${j.k?`<span class="kind">${esc(j.k)}</span>`:''}</h3><div class="co">${esc(j.c)}</div><p>${esc(j.d)}</p>${j.w?`<ul class="win">${j.w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="tags">${j.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>`).join(''));
 document.getElementById('cg').innerHTML=certs.map(c=>`<div class="cert"><div class="ic">${esc(c[0])}</div><div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div></div>`).join('');
 document.getElementById('sk').innerHTML=skills.map(s=>`<div><h3>${esc(s[0])}</h3><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 const words=['Penetration testing','Bug bounty','Red teaming','Network security','IT leadership','AI agents','Recon'];
