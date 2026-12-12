@@ -50,7 +50,7 @@ nav .w{display:flex;align-items:center;gap:20px;height:64px}
 <style>
 #boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);font:14px/1.8 "IBM Plex Mono",monospace;color:var(--mut);transition:clip-path 1s cubic-bezier(.8,0,.2,1);clip-path:inset(0 0 0 0)}
 #boot.out{clip-path:inset(0 0 100% 0)}
-#boot .bx{width:min(440px,86vw)}
+#boot .bx{width:min(560px,88vw)}#boot .hi{font:700 clamp(44px,9vw,86px)/1.05 "Chakra Petch";color:var(--bone);margin-bottom:30px;min-height:1.05em;white-space:nowrap;text-shadow:0 0 40px rgba(195,19,47,.45)}#boot .hi em{font-style:normal;color:var(--cy);text-shadow:0 0 30px rgba(62,242,224,.5)}#boot .hi .cur{width:.45em;height:.85em;vertical-align:-.05em;margin-left:4px}
 #boot .bt{min-height:120px;white-space:pre-wrap}
 #boot .bt b{color:var(--cy);font-weight:500}
 #boot .pg{height:2px;background:var(--line);margin-top:14px}#boot .pg i{display:block;height:100%;width:0;background:var(--cy);box-shadow:0 0 14px var(--cy);transition:width .15s}
@@ -108,7 +108,7 @@ body.ready .in:nth-child(2){transition-delay:.12s}body.ready .in:nth-child(3){tr
 @media(max-width:860px){.scroll-hint{display:none}.hero{grid-template-columns:1fr}.pf{width:min(86%,380px);margin:30px auto 230px}.term{left:-6%;top:92%}.hud.t{right:-8px}}
 @media (prefers-reduced-motion:reduce){.in{opacity:1;transform:none}#boot{display:none}body::after{display:none}}
 </style>
-<div id="boot" aria-hidden="true"><div class="bx"><div class="bt" id="bt"></div><div class="pg"><i id="pg"></i></div><div class="ok" id="ok">Access granted</div></div></div>
+<div id="boot" aria-hidden="true"><div class="bx"><div class="hi" id="hi"></div><div class="bt" id="bt"></div><div class="pg"><i id="pg"></i></div><div class="ok" id="ok">Access granted</div></div></div>
 <div id="glow"></div>
 <header id="top">
   <canvas id="net" aria-hidden="true"></canvas>
@@ -189,10 +189,25 @@ body.ready .in:nth-child(2){transition-delay:.12s}body.ready .in:nth-child(3){tr
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.win{list-style:none;margin:12px 0 0;padding:0;max-width:64ch}.win li{position:relative;padding:8px 0 8px 26px;color:var(--bone)}.win li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:10px;border:2px solid var(--cy);transform:rotate(45deg)}
 .tags span{font-size:13px;padding:4px 10px;border:1px solid var(--line);color:var(--bone)}
 @media(max-width:700px){.job{grid-template-columns:1fr;gap:4px}}
+.tracks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,120px);margin-top:48px;align-items:stretch}.trk{display:flex;flex-direction:column}.trk .tl{flex:1;display:flex;flex-direction:column}.trk.sec .tl{justify-content:space-between}
+.tracks .tl{margin-top:28px}.tracks .job{grid-template-columns:1fr;gap:4px}
+.th{display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.6vw,28px);padding:16px 20px;background:var(--bg);border-left:3px solid var(--mut)}
+.th i{width:10px;height:10px;background:var(--mut)}
+.trk.sec .th{border-left-color:var(--cy);background:linear-gradient(90deg,rgba(62,242,224,.1),var(--bg))}.trk.sec .th i{background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.th span{margin-inline-start:auto;font:500 14px "IBM Plex Sans";color:var(--mut)}
+.glance{margin-top:8px;padding:26px;background:var(--bg);border:1px solid var(--line);border-top:2px solid var(--cy)}
+.gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.gs div{padding:18px;background:var(--bg2)}.gs strong{display:block;font:700 34px/1 "Chakra Petch";color:var(--bone)}.gs div:nth-child(2) strong{color:var(--cy)}.gs span{font-size:14px;color:var(--mut)}
+.glance h4{font:600 18px "Chakra Petch";margin:22px 0 2px}
+.gl{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px}.gl a{font:600 15px "Chakra Petch";text-decoration:none;padding:8px 0;border-bottom:1px solid var(--cy)}
+@media(max-width:1000px){.tracks{grid-template-columns:1fr}.trk.sec .tl{justify-content:flex-start}}
 </style>
 <section id="work"><div class="w">
   <h2 data-x>Experience</h2>
-  <div class="tl" id="tl"><div class="fill" id="fill"></div></div>
+  <div class="tracks">
+    <div class="trk"><h3 class="th"><i></i>IT &amp; infrastructure<span>9 roles · 2020 – now</span></h3><div class="tl" id="tl"><div class="fill"></div></div></div>
+    <div class="trk sec"><h3 class="th"><i></i>Offensive security<span>4 roles · 2024 – now</span></h3><div class="tl" id="tls"><div class="fill"></div></div></div>
+  </div>
 </div></section>
 
 <style>
@@ -314,7 +329,7 @@ body.ready .in:nth-child(2){transition-delay:.12s}body.ready .in:nth-child(3){tr
 
 <style>
 #writeups{background:var(--bg2);padding:clamp(64px,8vw,100px) 0}
-.thm div:first-child{border-top-color:var(--cy);background:linear-gradient(160deg,rgba(62,242,224,.12),var(--bg))}.thm{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.thm .top{position:relative;overflow:hidden;padding:30px 28px}.thm .top strong{font-size:clamp(52px,8vw,92px)}.thm .top span{font-size:17px;color:var(--bone)}.thm .top i{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(62,242,224,.16) 50%,transparent 65%);background-size:250% 100%;animation:sh 4.5s linear infinite;pointer-events:none}.thm div:last-child{display:flex;flex-direction:column;justify-content:center}.thm div{background:var(--bg)}.thm div:first-child strong{color:var(--cy);text-shadow:0 0 24px rgba(62,242,224,.5)}.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.thm div:first-child{border-top-color:var(--cy);background:linear-gradient(160deg,rgba(62,242,224,.12),var(--bg))}.thm{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.thm .top{position:relative;overflow:hidden;padding:30px 28px}.thm .top strong{font-size:clamp(52px,8vw,92px)}.thm .top span{font-size:17px;color:var(--bone)}.thm .top i{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(62,242,224,.16) 50%,transparent 65%);background-size:250% 100%;animation:sh 4.5s linear infinite;pointer-events:none}.thm div:last-child{display:flex;flex-direction:column;justify-content:center}.thm div{background:var(--bg)}.thm div:first-child strong{color:var(--cy);text-shadow:0 0 24px rgba(62,242,224,.5)}.wc.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:center;background:linear-gradient(135deg,#3b0c17,var(--bg) 70%);border-color:var(--cy);padding:34px}.wc.feat h3{font-size:clamp(24px,3vw,34px);max-width:28ch}.wc.feat p{font-size:16px;max-width:60ch}.ft{display:flex;flex-direction:column;gap:10px}.fd{display:flex;flex-direction:column;align-items:stretch;gap:4px;font:600 15px "Chakra Petch"}.fd b{text-align:center;color:var(--mut);font-weight:400}.nd{padding:10px 14px;border:1px solid var(--line);background:var(--bg2);color:var(--bone)}.nd small{display:block;font:400 13px "IBM Plex Sans";color:var(--mut)}.nd.ok{border-color:rgba(62,242,224,.5)}.nd.bad{border-color:var(--red);background:rgba(195,19,47,.15)}.nd.out{background:var(--red);border-color:var(--red);color:#fff;text-align:center}@media(max-width:800px){.wc.feat{grid-template-columns:1fr}}.nw{align-self:start;font:600 13px "Chakra Petch";color:var(--bg);background:var(--cy);padding:3px 10px}.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
 .wc{display:flex;flex-direction:column;gap:10px;padding:26px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--bone);transition:border-color .25s,transform .25s}
 .wc:hover{border-color:var(--cy);transform:translateY(-4px)}
 .wc time{color:var(--mut);font-size:14px}
@@ -327,13 +342,14 @@ body.ready .in:nth-child(2){transition-delay:.12s}body.ready .in:nth-child(3){tr
 <section id="writeups"><div class="w">
   <div class="fh">
     <h2 data-x>Writeups & labs</h2>
-    <p>I document the machines and CTF rooms I solve on TryHackMe and VulnHub, step by step.</p>
+    <p>Case studies from my own findings, plus step-by-step walkthroughs of TryHackMe and VulnHub machines.</p>
   </div>
   <div class="fsum thm">
     <div class="top"><strong>Top 3%</strong><span>of all TryHackMe users worldwide</span><i></i></div>
-    <div><strong>3</strong><span>published writeups</span></div>
+    <div><strong>4</strong><span>published writeups</span></div>
   </div>
   <div class="wg">
+    <a class="wc feat" href="https://medium.com/@hunterx0258/when-authorization-lives-in-the-wrong-place-an-access-control-case-study-8afd83ce5c6e"><div class="ft"><span class="nw">New · Case study · 6 min read</span><time>Dec 2026</time><h3>When authorization lives in the wrong place: an access control case study</h3><p>How a single misplaced authorization check can expose every paid article, and the architecture lesson behind it. Fully anonymized.</p><span class="go">Read on Medium</span></div><div class="fd" aria-hidden="true"><div class="nd">Request<small>any article URL + preview parameter</small></div><b>↓</b><div class="nd ok">CDN edge<small>checks the parameter on /preview routes only</small></div><b>↓</b><div class="nd bad">Origin<small>trusts the parameter on every article</small></div><b>↓</b><div class="nd out">Every paid article exposed</div></div></a>
     <a class="wc" href="https://medium.com/@hunterx0258"><time>Aug 2025</time><h3>TryHackMe: HackerNote walkthrough</h3><p>Full walkthrough of the HackerNote machine.</p><span class="go">Read on Medium</span></a>
     <a class="wc" href="https://medium.com/@hunterx0258"><time>May 2025</time><h3>Startup — TryHackMe CTF</h3><p>Solving the Startup CTF room from recon to root.</p><span class="go">Read on Medium</span></a>
     <a class="wc" href="https://medium.com/@hunterx0258"><time>May 2025</time><h3>Kioptrix machines, levels 1 to 5</h3><p>The full Kioptrix series of vulnerable machines.</p><span class="go">Read on Medium</span></a>
@@ -418,14 +434,15 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* Data */
 const jobs=[
+ {s:1,now:1,t:'Ongoing',r:'Independent bug bounty hunter',c:'HackerOne · Bugcrowd · Intigriti — as hunterx96',d:'Finding and responsibly reporting vulnerabilities in public bug bounty and disclosure programs.',w:['12 vulnerabilities reported in 2026, three rated High (CVSS up to 8.7).','Bugcrowd Hall of Fame for Tamedia.'],g:['Web apps','APIs','Access control','Business logic']},
  {t:'Oct 2026 – now',r:'IT Manager',c:'TP · Mansoura, on-site',now:1,d:'Leading the IT function: infrastructure, systems, support and security across the company.',g:['Leadership','Infrastructure','Security']},
  {t:'Aug 2026 – now',r:'Senior Technical Consultant',c:'Beta Technology · Mansoura, hybrid',now:1,d:'Part-time technical consulting on systems, networks and security.',w:['Helped close the sale of more than 120 devices in a single month as the technical consultant on client deals.'],g:['Consulting','Technical sales','Architecture']},
  {t:'Jun – Jul 2026',r:'Administrative & Facilities Coordinator',c:'Exista LLC',k:'Freelance',d:'Short freelance engagement coordinating administration and facilities.',g:['Administration','Facilities']},
  {t:'Mar – Apr 2026',r:'Administrative & Facilities Coordinator',c:'Insight',k:'Freelance',d:'Short freelance engagement coordinating administration and facilities.',g:['Administration','Facilities']},
- {t:'May 2025',r:'Cyber Security Trainee',c:'CodeAlpha · Remote',k:'Internship',d:'One-month cyber security internship.',g:['Security fundamentals']},
- {t:'Apr – May 2025',r:'Cyber Security Trainee',c:'Hack Secure · Remote',k:'Internship',d:'Two-month cyber security internship focused on reconnaissance and vulnerability scanning.',g:['Vulnerability scanning','Recon-ng']},
+ {s:1,t:'May 2025',r:'Cyber Security Trainee',c:'CodeAlpha · Remote',k:'Internship',d:'One-month cyber security internship.',g:['Security fundamentals']},
+ {s:1,t:'Apr – May 2025',r:'Cyber Security Trainee',c:'Hack Secure · Remote',k:'Internship',d:'Two-month cyber security internship focused on reconnaissance and vulnerability scanning.',g:['Vulnerability scanning','Recon-ng']},
  {t:'Mar 2025 – Aug 2026',r:'Senior IT Specialist',c:'SEG — Sami Elmetwaly Group',d:'Ran IT for the group and its subsidiaries: Mohark, Rabhan, Sapaq, Kafo, 7D HUB, DAAD Agency, The Hive and ZAWOLF.AI.',w:['Migrated all 130 workstations at headquarters to Linux in exactly two days.','Built the ZAWOLF.AI office from scratch: structured cabling, CCTV cameras and device setup.'],g:['Linux migration','Office build-out','Cabling & CCTV','Multi-company IT']},
- {t:'Nov 2024 – Oct 2025',r:'Penetration Tester Intern',c:'Instant Software Solutions · Remote',k:'Internship',d:'One-year internship covering web application and network security, following a structured testing methodology in lab environments and, where authorized, live systems.',w:['Tested for and documented SQL injection, cross-site scripting (XSS) and insecure file upload.','Wrote findings with reproduction steps and remediation guidance; completed with a diploma.'],g:['Burp Suite','Nmap','sqlmap','Nessus','Metasploit']},
+ {s:1,t:'Nov 2024 – Oct 2025',r:'Penetration Tester Intern',c:'Instant Software Solutions · Remote',k:'Internship',d:'One-year internship covering web application and network security, following a structured testing methodology in lab environments and, where authorized, live systems.',w:['Tested for and documented SQL injection, cross-site scripting (XSS) and insecure file upload.','Wrote findings with reproduction steps and remediation guidance; completed with a diploma.'],g:['Burp Suite','Nmap','sqlmap','Nessus','Metasploit']},
  {t:'Feb 2024 – Jan 2025',r:'Senior IT Specialist',c:'Elbatt',d:'Full-time ownership of day-to-day IT operations, systems and support.',g:['Operations','Support']},
  {t:'May 2023 – Oct 2024',r:'IT Specialist',c:'Target Integrated Systems',d:'Systems, networking and end-user support.',g:['Networking','Windows Server']},
  {t:'May 2021 – Feb 2023',r:'IT Specialist',c:'Art House Furniture',d:'First IT role: networks, hardware, accounts and help desk.',g:['Help desk','Hardware']},
@@ -466,8 +483,10 @@ const finds=[
 const cnt=k=>finds.filter(f=>f[0]===k).length;
 document.getElementById('fsum').innerHTML=[[finds.length,'reports'],[cnt('hi'),'high severity'],[cnt('md'),'medium severity'],[3,'platforms']].map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
 document.getElementById('fl').innerHTML=finds.map(f=>`<div class="fr"><div class="sev ${f[0]}">${esc(f[1])}</div><div><h3>${esc(f[2])}</h3><p class="d">${esc(f[3])}</p></div><div class="tg">${esc(f[4])}</div>${f[6]?`<span class="st2 ${f[6]}">${esc(f[5])}</span>`:'<span></span>'}</div>`).join('');
-const tl=document.getElementById('tl');
-tl.insertAdjacentHTML('beforeend',jobs.map(j=>`<div class="job"><time>${esc(j.t)}</time><div><h3>${esc(j.r)}${j.now?'<span class="now">Now</span>':''}${j.k?`<span class="kind">${esc(j.k)}</span>`:''}</h3><div class="co">${esc(j.c)}</div><p>${esc(j.d)}</p>${j.w?`<ul class="win">${j.w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="tags">${j.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>`).join(''));
+const jobHTML=j=>`<div class="job"><time>${esc(j.t)}</time><div><h3>${esc(j.r)}${j.now?'<span class="now">Now</span>':''}${j.k?`<span class="kind">${esc(j.k)}</span>`:''}</h3><div class="co">${esc(j.c)}</div><p>${esc(j.d)}</p>${j.w?`<ul class="win">${j.w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="tags">${j.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>`;
+const tl=document.getElementById('tl'),tls=document.getElementById('tls');
+tl.insertAdjacentHTML('beforeend',jobs.filter(j=>!j.s).map(jobHTML).join(''));
+tls.insertAdjacentHTML('beforeend',jobs.filter(j=>j.s).map(jobHTML).join(''));
 document.getElementById('cg').innerHTML=certs.map(c=>`<div class="cert"><div class="ic">${esc(c[0])}</div><div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div></div>`).join('');
 document.getElementById('sk').innerHTML=skills.map(s=>`<div><h3>${esc(s[0])}</h3><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 const words=['Penetration testing','Bug bounty','Red teaming','Network security','IT leadership','AI agents','Recon'];
@@ -477,10 +496,10 @@ document.getElementById('mq').innerHTML=mqs+mqs;
 /* Nav */
 const nav=document.getElementById('nav');
 const onScroll=()=>{nav.classList.toggle('on',scrollY>40);
-  const r=tl.getBoundingClientRect(),h=innerHeight*.6;
-  const p=Math.max(0,Math.min(1,(h-r.top)/r.height));
-  document.getElementById('fill').style.height=(p*100)+'%';
-  tl.querySelectorAll('.job').forEach(j=>j.classList.toggle('lit',j.getBoundingClientRect().top<h));
+  const h=innerHeight*.6;
+  for(const t of [tl,tls]){const r=t.getBoundingClientRect(),p=Math.max(0,Math.min(1,(h-r.top)/r.height));
+    t.querySelector('.fill').style.height=(p*100)+'%';
+    t.querySelectorAll('.job').forEach(j=>j.classList.toggle('lit',j.getBoundingClientRect().top<h));}
 };
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
@@ -581,17 +600,19 @@ if(matchMedia('(pointer:fine)').matches&&!reduce){let gx=0,gy=0,tx=0,ty=0;addEve
 
 /* Boot sequence */
 const boot=document.getElementById('boot');
-let seen=false;try{seen=sessionStorage.getItem('booted')==='1';sessionStorage.setItem('booted','1')}catch(e){}
 const startTerm=()=>setTimeout(type,500);
-if(reduce||seen){boot.remove();document.body.classList.add('ready');if(!reduce)startTerm()}
+if(reduce){boot.remove();document.body.classList.add('ready')}
 else{const bl=['> initializing secure channel','> resolving hunterx96','> loading profile: mahmoud ibrahim','> bypassing boredom ... done'];
-  const bt=document.getElementById('bt'),pg=document.getElementById('pg'),ok=document.getElementById('ok');let k=0,pr=0;
+  const hi=document.getElementById('hi'),bt=document.getElementById('bt'),pg=document.getElementById('pg'),ok=document.getElementById('ok');let k=0,pr=0,c=0;
+  const A='Hello, ',B='hackers.',T=A+B;
+  const draw=n=>{const a=T.slice(0,Math.min(n,A.length)),b=n>A.length?T.slice(A.length,n):'';hi.innerHTML=esc(a)+(b?`<em>${esc(b)}</em>`:'')+'<span class="cur"></span>'};
   const tick=()=>{pr=Math.min(100,pr+3+Math.random()*7);pg.style.width=pr+'%';
     const want=Math.floor(pr/26);while(k<=want&&k<bl.length){bt.innerHTML+=(k?'\n':'')+esc(bl[k]);k++}
     if(pr<100)return setTimeout(tick,45);
     ok.style.transition='opacity .3s';ok.style.opacity=1;
-    setTimeout(()=>{boot.classList.add('out');document.body.classList.add('ready');startTerm();setTimeout(()=>boot.remove(),1100)},650)};
-  tick()}
+    setTimeout(()=>{boot.classList.add('out');document.body.classList.add('ready');startTerm();setTimeout(()=>boot.remove(),1100)},700)};
+  const typeHi=()=>{c++;draw(c);if(c<T.length)return setTimeout(typeHi,70+Math.random()*60);setTimeout(tick,650)};
+  draw(0);setTimeout(typeHi,350)}
 
 /* Copy email */
 const cp=document.getElementById('cp');
